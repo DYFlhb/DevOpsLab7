@@ -20,7 +20,7 @@ async def get_user(user_id: int):
     with Database() as db:
         user = db.scalars(q).first()
         if user is None:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="User not found")
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
         return UserInfo(
             id=user.id,
