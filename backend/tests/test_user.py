@@ -7,7 +7,6 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-# Settings are required at import time; no PostgreSQL connection is used.
 for key, value in {"DB_ADDR": "localhost", "DB_USER": "test",
                    "DB_PASSWORD": "test", "DB_NAME": "test"}.items():
     os.environ.setdefault(key, value)
@@ -15,7 +14,9 @@ for key, value in {"DB_ADDR": "localhost", "DB_USER": "test",
 from user_backend.__main__ import app
 from user_backend.models.base import Base
 from user_backend.models.user import User
-from user_backend.routers import user as user_router
+from importlib import import_module
+
+user_router = import_module("user_backend.routers.user")
 
 client = TestClient(app)
 users = [
